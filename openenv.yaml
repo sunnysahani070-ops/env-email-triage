@@ -1,0 +1,45 @@
+name: email-triage
+version: 1.0.0
+description: Customer support email triage simulation environment
+tags:
+  - openenv
+  - customer-support
+  - text-classification
+  - email
+  - triage
+author: OpenEnv Challenge Submission
+license: MIT
+
+# Environment configuration
+observation_space:
+  type: dict
+  fields:
+    current_email: string
+    email_metadata: dict
+    available_actions: list
+    task_description: string
+
+action_space:
+  type: union
+  actions:
+    - classify_priority: enum[urgent, normal, low]
+    - classify_topic: enum[billing, technical, account, general]
+    - draft_response: string
+    - route_to: enum[support, billing, technical, management]
+    - mark_done: null
+
+tasks:
+  - name: priority_classification
+    difficulty: easy
+    description: Classify emails by priority level (urgent/normal/low)
+    min_score: 0.8
+
+  - name: topic_priority_classification
+    difficulty: medium
+    description: Classify emails by both topic and priority
+    min_score: 0.75
+
+  - name: full_triage
+    difficulty: hard
+    description: Complete triage workflow with response drafting and routing
+    min_score: 0.70
